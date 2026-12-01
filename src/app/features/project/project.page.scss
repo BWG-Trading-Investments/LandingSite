@@ -168,6 +168,35 @@
   vertical-align: baseline;
 }
 
+// The typeset mark, where a project has one instead of artwork. Sized in `em`
+// like the image marks, so it tracks the heading at every breakpoint; the
+// heading's uppercase and tight tracking are reset so it reads as its own mark.
+.text-mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2em;
+  padding-inline-start: 0.5em;
+  border-inline-start: 1px solid rgb(var(--bwg-gold-rgb) / 45%);
+  text-transform: none;
+}
+
+.text-mark__lead {
+  color: var(--bwg-gold);
+  font-size: 0.7em;
+  font-weight: var(--bwg-fw-display-strong);
+  line-height: 1;
+  letter-spacing: var(--bwg-tracking-wide);
+}
+
+.text-mark__rest {
+  color: var(--bwg-text);
+  font-size: 0.32em;
+  font-weight: var(--bwg-fw-display);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
 .project__tagline {
   max-width: var(--bwg-measure);
   margin-block-start: var(--bwg-sp-3);

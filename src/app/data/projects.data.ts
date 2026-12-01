@@ -133,6 +133,12 @@ export interface Project {
    * unset, so the two are sized for what they actually are.
    */
   readonly markIsLockup?: boolean;
+  /**
+   * A typeset mark in place of artwork: a short lead line over the rest of the
+   * name. Used only where a project has no image (`image: null`); the card's
+   * slot and the heading on the detail page both set it as text.
+   */
+  readonly markText?: { readonly lead: string; readonly rest: string };
   /** One line on the card, and the standfirst on the page. Client copy, verbatim. */
   readonly cardSummary: string;
   /** The opening line of the detail page, set larger than the body. */
@@ -277,7 +283,7 @@ export const PROJECTS: readonly Project[] = [
 
   {
     slug: 'business-hub',
-    name: 'WHITE SQUARE BUSINESS HUB',
+    name: 'BWG Business Hub',
     // From the project's own slide: its name in full, the year under it as
     // every other project has, and the section of the profile it belongs to.
     // The line that used to sit here now opens the overview below.
@@ -286,17 +292,14 @@ export const PROJECTS: readonly Project[] = [
     icon: 'globe',
     url: null,
     urlLabel: null,
-    // The supplied lockup with its black ground keyed out: the framed square,
-    // the two-line wordmark and the line under it, and nothing else — the file
-    // is now the artwork rather than a picture of it. Bare ink, so it takes the
-    // plate behind it, which is what keeps the navy half of it legible on a
-    // dark card.
-    image: '/assets/images/white-square-logo.png',
-    imageWidth: 780,
-    imageHeight: 376,
-    imageOnPlate: true,
-    smallMark: true,
+    // No artwork: the mark is set as text, BWG Business Hub, in the card's slot
+    // and beside the name on the page — see markText.
+    image: null,
+    imageWidth: null,
+    imageHeight: null,
+    imageOnPlate: false,
     markIsLockup: true,
+    markText: { lead: 'BWG', rest: 'Business Hub' },
     // The slide's description is one sentence and it is the same sentence in
     // both places, so the page states it once: the summary is skipped where it
     // repeats the intro verbatim.

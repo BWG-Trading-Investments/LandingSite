@@ -396,6 +396,11 @@
                   fetchpriority="high"
                   decoding="async"
                 />
+              } @else if (item.markText; as mark) {
+                <span class="text-mark" aria-hidden="true">
+                  <span class="text-mark__lead">{{ mark.lead }}</span>
+                  <span class="text-mark__rest">{{ mark.rest }}</span>
+                </span>
               }
             </h1>
 

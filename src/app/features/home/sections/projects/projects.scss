@@ -376,6 +376,36 @@
   }
 }
 
+// A mark set as type rather than drawn: the lead in gold over the rest of the
+// name, centred in the slot and kept inside it — the rest may wrap to two lines.
+.text-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  text-align: center;
+}
+
+.text-mark__lead {
+  color: var(--bwg-gold);
+  font-family: var(--bwg-font-display);
+  font-size: 1.35rem;
+  font-weight: var(--bwg-fw-display-strong);
+  line-height: 1;
+  letter-spacing: var(--bwg-tracking-wide);
+}
+
+.text-mark__rest {
+  color: var(--bwg-text);
+  font-family: var(--bwg-font-display);
+  font-size: 0.6rem;
+  font-weight: var(--bwg-fw-display);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
 // Matched to the logos by weight rather than by box. A 1.25-stroke glyph filling
 // the slot the way a solid mark does would read far heavier, so it sits smaller
 // and at full strength instead.

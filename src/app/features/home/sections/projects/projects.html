@@ -59,6 +59,11 @@
                     loading="lazy"
                     decoding="async"
                   />
+                } @else if (project.markText; as mark) {
+                  <span class="text-mark">
+                    <span class="text-mark__lead">{{ mark.lead }}</span>
+                    <span class="text-mark__rest">{{ mark.rest }}</span>
+                  </span>
                 } @else {
                   <bwg-icon class="project__media-icon" [name]="project.icon" [size]="36" />
                 }
