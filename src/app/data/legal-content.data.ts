@@ -1,3 +1,4 @@
+import { OFFICE_ADDRESS } from './company-contact.data';
 import { type LegalDoc } from './legal-docs.data';
 
 /**
@@ -182,11 +183,7 @@ const PRIVACY: LegalDocument = {
       contact: {
         entity: 'Business World Group (BWG)',
         email: 'info@bwg-trading.com',
-        addressLines: [
-          'Sama Towers, Tower Z, 9th Floor, Office 91',
-          'Zahraa El Maadi, Maadi Ring Road',
-          'Cairo, Egypt',
-        ],
+        addressLines: OFFICE_ADDRESS,
       },
       closing: [
         'If you are not satisfied with how we have handled your personal data, you may also complain to the Personal Data Protection Centre in Egypt, which supervises the application of Law No. 151 of 2018.',

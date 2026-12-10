@@ -12,6 +12,13 @@ import {
 } from '@angular/core';
 
 import { ScrollSpyService } from '../../../../core/scroll-spy.service';
+import {
+  LANDLINE,
+  MOBILE,
+  OFFICE_ADDRESS,
+  OFFICE_MAP_URL,
+  WHATSAPP_URL,
+} from '../../../../data/company-contact.data';
 
 /** How a call to action resolves. */
 type ActionKind = 'anchor' | 'mail';
@@ -24,7 +31,8 @@ interface Action {
   readonly primary: boolean;
 }
 
-type DetailKind = 'mail' | 'external' | 'phone';
+/** `map` is an external link that carries the map-pin icon. */
+type DetailKind = 'mail' | 'external' | 'phone' | 'map';
 
 interface ContactDetail {
   readonly label: string;
@@ -53,11 +61,7 @@ const COPY: ContactCopy = {
   body: 'Whether you are looking for a strategic partner, entering a new market, developing a new business, investing in an opportunity, or transforming an existing operation — BWG is ready to build it with you',
   closing: "LET'S GENERATE VALUE TOGETHER",
   addressLabel: 'Head office',
-  addressLines: [
-    'Sama Towers, Tower Z, 9th Floor, Office 91',
-    'Zahraa El Maadi, Maadi Ring Road',
-    'Cairo, Egypt',
-  ],
+  addressLines: OFFICE_ADDRESS,
 };
 
 /**
@@ -75,20 +79,16 @@ const ACTIONS: readonly Action[] = [
 /**
  * Every href below is derived from the printed value rather than rewritten.
  *
- * The two numbers are dialled exactly as BWG gave them, in Egyptian local form.
- * Converting them to +20 would make them dial from abroad but would also mean
- * publishing a number BWG has not confirmed, so the local form stands.
+ * The numbers live in data/company-contact.data.ts, shared with the privacy policy;
+ * that file explains the landline's area code and the WhatsApp number's form.
  */
 const DETAILS: readonly ContactDetail[] = [
+  { label: 'Location', value: 'View on Google Maps', kind: 'map', href: OFFICE_MAP_URL },
   { label: 'Email', value: EMAIL, kind: 'mail', href: `mailto:${EMAIL}` },
   { label: 'Website', value: WEBSITE, kind: 'external', href: `https://${WEBSITE}` },
-  { label: 'Mobile', value: '01031699905', kind: 'phone', href: 'tel:01031699905' },
-  {
-    label: 'Customer service',
-    value: '01031799928',
-    kind: 'phone',
-    href: 'tel:01031799928',
-  },
+  { label: 'Landline', value: LANDLINE.value, kind: 'phone', href: LANDLINE.href },
+  { label: 'Mobile', value: MOBILE.value, kind: 'phone', href: MOBILE.href },
+  { label: 'WhatsApp', value: MOBILE.value, kind: 'external', href: WHATSAPP_URL },
 ];
 
 interface Mote {

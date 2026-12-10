@@ -83,7 +83,32 @@
           <div class="ct__row">
             <dt class="ct__row-label">{{ detail.label }}</dt>
             <dd class="ct__row-value">
-              @if (detail.kind === 'external') {
+              @if (detail.kind === 'map') {
+                <a
+                  class="ct__link ct__link--map"
+                  [href]="detail.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    class="ct__pin"
+                    viewBox="0 0 16 16"
+                    width="14"
+                    height="14"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 14.5s4.75-4.4 4.75-8.1a4.75 4.75 0 0 0-9.5 0c0 3.7 4.75 8.1 4.75 8.1Z" />
+                    <circle cx="8" cy="6.4" r="1.7" />
+                  </svg>
+                  {{ detail.value }}
+                  <span class="visually-hidden">Opens in a new tab</span>
+                </a>
+              } @else if (detail.kind === 'external') {
                 <a
                   class="ct__link"
                   [href]="detail.href"

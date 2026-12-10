@@ -211,6 +211,7 @@
 }
 
 .ct__address {
+  position: relative;
   margin-block-start: var(--bwg-sp-4);
 
   span {
@@ -218,6 +219,25 @@
     color: var(--bwg-text);
     font-size: var(--bwg-fs-md);
     line-height: var(--bwg-lh-relaxed);
+  }
+
+  // The street line leads, in the label's gold and one weight up (500 is the
+  // heaviest Inter weight loaded; anything above it would be synthesised).
+  span:first-child {
+    color: var(--bwg-gold);
+    font-weight: var(--bwg-fw-ui-medium);
+  }
+
+  // A short gold hairline beneath the address. Positioned, so it sits in the
+  // existing space before the details table without moving anything.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-end: calc(var(--bwg-sp-3) * -1);
+    inset-inline-start: 0;
+    width: var(--bwg-sp-7);
+    height: 1px;
+    background: rgb(var(--bwg-gold-rgb) / 55%);
   }
 }
 
@@ -267,6 +287,19 @@
       transform: scaleX(1);
     }
   }
+}
+
+// The location row: the same link in the gold accent, led by a small pin.
+.ct__link--map {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bwg-sp-2);
+  color: var(--bwg-gold);
+}
+
+.ct__pin {
+  flex: 0 0 auto;
+  color: var(--bwg-gold);
 }
 
 // =============================================================================

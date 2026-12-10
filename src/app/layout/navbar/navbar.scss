@@ -42,6 +42,10 @@
   gap: var(--bwg-sp-4);
   height: 100%;
 
+  // One height for the theme toggle and the CTA, so they sit as a matched pair:
+  // the CTA's former padded height (two padding steps, one line, two border px).
+  --nav-control-h: calc(var(--bwg-sp-3) * 2 + var(--bwg-fs-sm) * var(--bwg-lh-normal) + 2px);
+
   @include up('xl') {
     gap: var(--bwg-sp-6);
   }
@@ -135,14 +139,17 @@
     // Never wrap: the bar has a fixed height, so a wrapped row would overflow it
     // rather than growing it.
     flex-wrap: nowrap;
-    gap: var(--bwg-sp-2);
+    // The gap grows with the viewport rather than stepping. Over the hero the
+    // lockup is 118px wide in a 59px slot and draws over the space beside it,
+    // so the links must start ~50px past the slot or Home runs into the B. At
+    // 1024px that leaves exactly the 8px the gaps always had; every px the
+    // content column gains past that (0.9px per px of viewport) is shared
+    // across the seven gaps, which reach 36px at ~1250px. Capped there: from
+    // xl the bar's own gaps and the CTA widen and take the rest.
+    gap: clamp(var(--bwg-sp-2), 12.857vw - 123.6px, 2.25rem);
     margin: 0;
     padding: 0;
     list-style: none;
-
-    @include up('xl') {
-      gap: var(--bwg-sp-6);
-    }
   }
 }
 
@@ -180,8 +187,8 @@
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--nav-control-h);
+  height: var(--nav-control-h);
   border: 1px solid var(--bwg-rule);
   border-radius: var(--bwg-r);
   color: var(--bwg-gold);
@@ -222,8 +229,14 @@
   align-items: center;
   gap: var(--bwg-sp-2);
   flex: 0 0 auto;
-  // Narrower below xl, for the same 1024px width budget as the link gaps.
-  padding: var(--bwg-sp-3) var(--bwg-sp-4);
+  // Narrower below xl, for the same 1024px width budget as the link gaps. The
+  // height is shared with the theme toggle; the label centres in it.
+  height: var(--nav-control-h);
+  padding: 0 var(--bwg-sp-4);
+  // Sits closer to the theme toggle than the bar's gap, so the two read as one
+  // matched pair — and below xl, the 8px this returns pays for the toggle
+  // growing to the CTA's height without crowding the links into the logo.
+  margin-inline-start: calc(var(--bwg-sp-2) - var(--bwg-sp-4));
   border: 1px solid var(--bwg-gold);
   border-radius: var(--bwg-r);
   color: var(--bwg-gold);
@@ -249,6 +262,7 @@
 
   @include up('xl') {
     padding-inline: var(--bwg-sp-5);
+    margin-inline-start: calc(var(--bwg-sp-3) - var(--bwg-sp-6));
   }
 }
 
