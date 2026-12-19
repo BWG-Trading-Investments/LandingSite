@@ -41,7 +41,7 @@ const DIRECTORS: readonly Director[] = [
     name: 'Dr. Basem Hashaad',
     role: 'Chief Executive Officer (CEO)',
     photo: '/assets/images/board-basem.webp',
-    width: 478,
+    width: 620,
     height: 900,
   },
   {
