@@ -60,8 +60,8 @@ interface Spotlight {
  * Every string this section renders, in one typed object.
  *
  * The two asset paths point at files that already exist and are reused rather
- * than regenerated: basem-hashaad-cutout.webp is the portrait from
- * assets/dr.basem.jpeg with its dark studio background removed, and
+ * than regenerated: board-basem.webp is the same cut-out the Board section
+ * shows, so he looks the same in both places, and
  * bwg-lockup-light.png is assets/BWGimg.png with its black card keyed out to
  * transparency so it sits on ivory with no box.
  */
@@ -70,7 +70,7 @@ const CONTENT: Spotlight = {
   nameTail: 'Hashaad',
   titleLines: ['Chief Executive Officer,', 'Business World Group (BWG)'],
 
-  portrait: { src: '/assets/images/basem-hashaad-cutout.webp', width: 465, height: 920 },
+  portrait: { src: '/assets/images/board-basem.webp', width: 620, height: 900 },
   lockup: { src: '/assets/bwg-lockup-light.png', width: 360, height: 415 },
 
   stats: [
