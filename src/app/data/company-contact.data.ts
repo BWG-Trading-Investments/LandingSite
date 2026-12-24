@@ -16,9 +16,8 @@ export const OFFICE_MAP_URL =
   "https://www.google.com/maps/place/30%C2%B005'32.1%22N+31%C2%B022'36.1%22E/@30.0922585,31.3741112,17z/data=!3m1!4b1!4m4!3m3!8m2!3d30.0922585!4d31.3766861";
 
 export const OFFICE_ADDRESS: readonly string[] = [
-  '39B El Multaqa El Arabi Street',
-  'Sheraton Residences',
-  'Ground Floor – Private Entrance',
+  '39 B Al Moltaqa Al Araby Street,',
+  'Sheraton, Cairo, Egypt',
 ];
 
 export const LANDLINE = { value: '02 2065 0073', href: 'tel:0220650073' } as const;

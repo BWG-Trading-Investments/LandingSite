@@ -343,16 +343,15 @@ export const findLeader = (slug: string): Leader | undefined =>
   ALL_LEADERS.find((leader) => leader.slug === slug);
 
 /**
- * The BWG logo, keyed off the white ground the supplied artwork is drawn on.
+ * The BWG lockup, keyed off the black card the supplied artwork is drawn on.
  *
- * Two files: bwg-logo.png is the artwork in its own navy and gold, for the
- * light theme — the default. Its navy wordmark would vanish on the dark theme,
- * so the stylesheets swap in bwg-logo-dark.png there: the same file with only
- * that wordmark lifted to ivory. The gold mark is identical in both.
+ * Two files: the wordmark is white in the original, which is invisible on ivory,
+ * so the light theme — the default — uses the variant whose wordmark is ink, and
+ * the stylesheets swap the original back in under the dark theme.
  */
 export const BWG_LOCKUP = {
-  src: '/assets/bwg-logo.png',
-  width: 815,
-  height: 889,
+  src: '/assets/bwg-lockup-light.png',
+  width: 360,
+  height: 415,
   alt: 'BWG — Business World Group',
 } as const;

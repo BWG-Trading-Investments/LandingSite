@@ -292,12 +292,17 @@ export const PROJECTS: readonly Project[] = [
     icon: 'globe',
     url: null,
     urlLabel: null,
-    // No artwork: the mark is set as text, BWG Business Hub, in the card's slot
-    // and beside the name on the page — see markText.
-    image: null,
-    imageWidth: null,
-    imageHeight: null,
+    // The supplied project logo, whole: the gold mark over BWG and BUSINESS HUB.
+    // Its white ground is keyed out to transparency in the file itself, so it
+    // sits straight on the card with no plate behind it; the dark theme swaps in
+    // the cut with its navy ink lifted to ivory (see _brand.scss). It takes the
+    // place the text mark had — in the card's slot and beside the name on the
+    // page — see smallMark and markIsLockup. markText stays as the fallback.
+    image: '/assets/images/business-hub-logo.png',
+    imageWidth: 814,
+    imageHeight: 889,
     imageOnPlate: false,
+    smallMark: true,
     markIsLockup: true,
     markText: { lead: 'BWG', rest: 'Business Hub' },
     // The slide's description is one sentence and it is the same sentence in

@@ -71,7 +71,7 @@
   width: var(--bwg-nav-logo-slot);
 }
 
-// The logo's box. Never upscaled: the source is 815x889. Shrinks with the bar
+// The lockup's box. Never upscaled: the source is 360x415. Shrinks with the bar
 // on scroll, on the same duration and easing as the bar's own height. It is
 // also the hover target and is never transformed itself, so its footprint stays
 // put while the image inside it scales — no enter/leave flicker at the edges.
@@ -80,7 +80,7 @@
   inset-block-start: var(--bwg-nav-logo-top);
   inset-inline-start: 0;
   height: var(--bwg-nav-logo-h);
-  aspect-ratio: 815 / 889;
+  aspect-ratio: 360 / 415;
   transition:
     height var(--bwg-dur-slow) var(--bwg-ease-out),
     inset-block-start var(--bwg-dur-slow) var(--bwg-ease-out);
@@ -119,7 +119,7 @@
   --bwg-glass: rgb(11 11 11 / 82%);
 
   .nav__logo-mark img {
-    content: url('/assets/bwg-logo-dark.png');
+    content: url('/assets/bwg-lockup.png');
   }
 }
 
@@ -371,13 +371,13 @@
   width: auto;
 }
 
-// The markup carries the logo in its own navy-and-gold for the default light
-// theme; its navy wordmark would vanish on the dark bar, so the dark theme swaps
-// in the cut with that wordmark lifted to ivory.
+// The markup carries the ink lockup for the default light theme; its wordmark
+// would vanish on the dark bar, so the dark theme swaps the white original back
+// in — the same split the CEO spotlight uses.
 :host-context([data-theme='dark']) {
   .nav__logo-mark img,
   .nav-panel__logo img {
-    content: url('/assets/bwg-logo-dark.png');
+    content: url('/assets/bwg-lockup.png');
   }
 }
 

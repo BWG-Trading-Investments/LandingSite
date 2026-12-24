@@ -41,11 +41,11 @@ $sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 }
 
-// The markup carries the logo in its own colours for the default light theme;
-// under the dark one its navy wordmark would vanish, so this swaps in the cut
-// with that wordmark lifted to ivory.
+// The wordmark is white in the original artwork, which is invisible on ivory, so
+// the file in the markup is the variant whose wordmark is ink. Light is the
+// default theme; this swaps the original back in for the dark one.
 :host-context([data-theme='dark']) .ld__lockup {
-  content: url('/assets/bwg-logo-dark.png');
+  content: url('/assets/bwg-lockup.png');
 }
 
 .ld__head {
