@@ -25,7 +25,7 @@
 }
 
 :host-context([data-theme='dark']) .profile__lockup {
-  content: url('/assets/bwg-lockup.png');
+  content: url('/assets/bwg-logo-dark.png');
 }
 
 .profile__back {
@@ -118,6 +118,43 @@
     drop-shadow(0 1.5rem 2rem rgb(0 0 0 / 50%));
 }
 
+// A photo with its own background sits in a gold frame instead, the same frame
+// the Executive Team section gives it on the home page. The image keeps its own
+// proportions: width follows the column, height follows the image.
+.portrait--framed {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 6px;
+  background: var(--bwg-navy-soft);
+  border: 1.5px solid var(--bwg-gold);
+  border-radius: 16px;
+  box-shadow:
+    0 1.2rem 2.2rem -0.8rem rgb(var(--bwg-shadow-rgb) / 24%),
+    0 0 0 5px rgb(var(--bwg-gold-rgb) / 6%);
+
+  .portrait__glow {
+    display: none;
+  }
+
+  .portrait__photo {
+    border-radius: 11px;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+:host-context([data-theme='dark']) .portrait--framed {
+  background: var(--bwg-ink);
+  box-shadow: 0 0 1.6rem rgb(var(--bwg-gold-rgb) / 14%);
+
+  .portrait__photo {
+    filter: none;
+  }
+}
+
 .profile__name {
   color: var(--bwg-text);
   font-family: var(--bwg-font-display);
@@ -195,20 +232,40 @@
 // =============================================================================
 // Information blocks
 //
-// Two up once there is room for it. They sit inside the copy column, so on a
-// phone they simply continue the single column the rest of the page is already
-// in.
+// Full width under the portrait and the copy: one column on a phone, two on a
+// tablet, three on a desktop. The desktop grid has six tracks and each card
+// takes two, so a short last row can stretch to fill the width instead of
+// leaving a hole: two left over take half each, one left over takes it all.
 // =============================================================================
 .blocks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--bwg-sp-5);
-  margin-block-start: var(--bwg-sp-8);
+  margin-block-start: var(--bwg-sp-9);
   padding: 0;
   list-style: none;
 
   @include up("sm") {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include up("lg") {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@include up("lg") {
+  .blocks__item {
+    grid-column: span 2;
+  }
+
+  .blocks__item:nth-last-child(2):nth-child(3n + 1),
+  .blocks__item:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+
+  .blocks__item:last-child:nth-child(3n + 1) {
+    grid-column: span 6;
   }
 }
 

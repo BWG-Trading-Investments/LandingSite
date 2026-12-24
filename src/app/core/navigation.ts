@@ -51,17 +51,16 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', kind: 'anchor', target: 'hero', sections: ['hero', 'statement'] },
   { label: 'About BWG', kind: 'anchor', target: 'about' },
   { label: 'Our Ecosystem', kind: 'anchor', target: 'ecosystem' },
-  // Our Leaders covers the whole leadership run: the Board of Directors, the
-  // spotlight on its chairman, and the roster of the people behind the group.
-  // Clicking goes to `board`, the first of the three in document order, so the
-  // reader arrives at the top of the leadership story rather than partway down
-  // it. The target follows that order — if these three are ever rearranged
-  // again, it is whichever one comes first.
+  // Our Leaders covers the whole leadership run: the CEO spotlight and the
+  // Executive Team roster. Clicking goes to `ceo-spotlight`, the first of the
+  // two in document order, so the reader arrives at the top of the leadership
+  // story rather than partway down it. If these are ever rearranged, the
+  // target is whichever one comes first.
   {
     label: 'Our Leaders',
     kind: 'anchor',
-    target: 'board',
-    sections: ['board', 'ceo-spotlight', 'leaders'],
+    target: 'ceo-spotlight',
+    sections: ['ceo-spotlight', 'leaders'],
   },
   { label: 'Our Projects', kind: 'anchor', target: 'projects' },
   { label: 'Partnerships', kind: 'anchor', target: 'partnerships' },
@@ -109,7 +108,6 @@ export const SECTION_IDS = [
   'statement',
   'about',
   'ecosystem',
-  'board',
   'ceo-spotlight',
   'leaders',
   'projects',

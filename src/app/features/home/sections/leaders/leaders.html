@@ -16,39 +16,43 @@
     />
 
     <header class="ld__head">
-      <p class="eyebrow ld__eyebrow reveal" style="--reveal-index: 1">{{ copy.eyebrow }}</p>
-      <h2 class="ld__heading reveal" style="--reveal-index: 2">{{ copy.heading }}</h2>
+      <h2 class="ld__heading reveal" style="--reveal-index: 1">
+        <span class="ld__heading-text">
+          {{ copy.heading[0] }} <span class="ld__heading-gold">{{ copy.heading[1] }}</span>
+          {{ copy.heading[2] }}
+        </span>
+      </h2>
+      <span class="ld__ornament reveal" style="--reveal-index: 2" aria-hidden="true"></span>
+      <p class="ld__kicker reveal" style="--reveal-index: 2">{{ copy.kicker }}</p>
       <p class="ld__lead reveal" style="--reveal-index: 3">{{ copy.lead }}</p>
     </header>
 
     <ul class="roster" role="list">
-      @for (leader of leaders; track leader.slug; let i = $index) {
+      @for (item of team; track item.leader.slug; let i = $index) {
         <li class="roster__item" [style.--card-index]="i">
           <!--
             The whole card is the link, so the target is the card rather than a
             small "read more" inside it, and it reaches the keyboard as one stop.
           -->
-          <a class="card" [routerLink]="['/leaders', leader.slug]">
-            <span class="card__media">
+          <a class="card" [routerLink]="['/leaders', item.leader.slug]">
+            <span class="card__frame">
               <img
                 class="card__photo"
-                [src]="leader.photo"
-                [attr.alt]="leader.name"
-                [width]="leader.width"
-                [height]="leader.height"
+                [src]="item.photo"
+                [attr.alt]="item.leader.name"
+                [width]="photo.width"
+                [height]="photo.height"
                 loading="lazy"
                 decoding="async"
               />
             </span>
 
             <span class="card__body">
-              <span class="card__name">{{ leader.name }}</span>
-              <span class="card__title">{{ leader.title }}</span>
+              <span class="card__name">{{ item.leader.name }}</span>
+              <span class="card__title">{{ item.leader.title }}</span>
 
-              <span class="card__note">
-                <bwg-icon class="card__icon" [name]="leader.cardIcon" [size]="18" />
-                <span class="card__summary">{{ leader.cardSummary }}</span>
-              </span>
+              <bwg-icon class="card__icon" [name]="item.leader.cardIcon" [size]="34" />
+              <span class="card__summary">{{ item.leader.cardSummary }}</span>
 
               <span class="card__more" aria-hidden="true">
                 View profile
@@ -70,5 +74,11 @@
         </li>
       }
     </ul>
+
+    <p class="ld__tagline reveal" style="--reveal-index: 4">
+      <span>{{ copy.tagline[0] }}</span>
+      <span class="ld__tagline-gold">{{ copy.tagline[1] }}</span>
+      <span>{{ copy.tagline[2] }}</span>
+    </p>
   </div>
 </section>

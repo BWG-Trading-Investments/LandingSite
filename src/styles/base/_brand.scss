@@ -2,22 +2,31 @@
 // Brand marks
 // =============================================================================
 
-/// The light-theme lockup.
+/// The dark-theme cut of the BWG logo.
 ///
-/// The master logo sets its wordmark and tagline in white. On ivory those simply
-/// disappear, leaving the gold mark floating above nothing — so the light theme
-/// ships a second file with that ink recoloured to --bwg-text. The mark itself is
-/// untouched; only the achromatic pixels differ between the two files.
+/// The logo is navy and gold on transparency. On the dark theme the navy
+/// wordmark ("BWG" and "BUSINESS HUB") all but disappears, so dark ships a
+/// second file with only that ink lifted to ivory. The gold mark is untouched;
+/// only the navy pixels differ between the two files.
 ///
 /// Swapped with `content` rather than by rendering both files and hiding one.
-/// Seven components place this logo, most of them inside bespoke mark slots that
-/// carry their own 3D transforms and positioning, and threading a second image
-/// through each of those layouts is a far larger change than the problem
+/// Several components place this logo, most of them inside bespoke mark slots
+/// that carry their own 3D transforms and positioning, and threading a second
+/// image through each of those layouts is a far larger change than the problem
 /// warrants. This is one rule, adds no elements, and lands before first paint
 /// because the theme attribute is already on <html> when the CSS applies.
 ///
-/// A browser without `content` on replaced elements keeps the master file, which
-/// is the behaviour that exists today rather than a new failure.
-:root[data-theme='light'] img[src$='bwg-logo-v2.png'] {
-  content: url('/assets/bwg-logo-v2-light.png');
+/// A browser without `content` on replaced elements keeps the light file.
+:root[data-theme='dark'] img[src$='/bwg-logo.png'] {
+  content: url('/assets/bwg-logo-dark.png');
+}
+
+/// MOSHAREK's project-partner logo, the dark-theme cut.
+///
+/// The supplied logo sets "osharek" and the dots above the symbol in a navy ink
+/// drawn for a white page, which all but disappears on the dark theme's cards.
+/// The dark file is the same transparent artwork with only that ink lifted to
+/// ivory; the greens are untouched. Light, the default, keeps the original.
+:root[data-theme='dark'] img[src$='mosharek-logo.png'] {
+  content: url('/assets/images/mosharek-logo-dark.png');
 }

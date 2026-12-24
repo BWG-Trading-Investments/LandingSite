@@ -12,22 +12,53 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { BWG_LOCKUP, LEADERS } from '../../../../data/leaders.data';
+import { BWG_LOCKUP, LEADERS, type Leader } from '../../../../data/leaders.data';
 import { Icon } from '../../../../shared/ui/icon/icon';
 
-/** All copy verbatim. */
+/** The section's own copy, as the Executive Team reference sets it. */
 const COPY = {
-  eyebrow: 'Our Leaders',
-  heading: 'The People Behind The Group',
-  lead: 'BWG is led by a team whose experience spans international trade, technology, investment and strategic partnerships',
+  /** The heading, in three parts: the middle word is set in gold. */
+  heading: ['Our', 'Executive', 'Team'],
+  kicker: 'The Leaders Behind BWG',
+  lead: 'Experienced. Visionary. Committed to generating value.',
+  /** The closing line, in three parts: the middle one is set in gold. */
+  tagline: ['One Team.', 'One Vision.', 'Endless Opportunities.'],
 } as const;
 
 /**
- * Our Leaders.
+ * The order and the photographs of this section, by slug.
  *
- * A roster of four, each card a link to that person's profile page. The people
- * and their portraits come from data/leaders.data.ts, which is also what the
- * profile pages read, so nothing about a leader is written down twice.
+ * Names, titles and summaries still come from data/leaders.data.ts, the same
+ * record each profile page reads, so the card and the profile cannot disagree.
+ * Only the photo is the section's own: these are the framed studio portraits of
+ * the Executive Team reference, while the profile pages keep their cut-outs.
+ */
+const ROSTER: readonly { readonly slug: string; readonly photo: string }[] = [
+  { slug: 'dr-ahmed-bayoumy-elgabry', photo: '/assets/images/team-ahmed.jpg' },
+  { slug: 'sarah-hassan', photo: '/assets/images/team-sarah.jpg' },
+  { slug: 'adel-eskander', photo: '/assets/images/team-adel.jpg' },
+  { slug: 'eng-saleh-hashaad', photo: '/assets/images/team-saleh.jpg' },
+];
+
+/** Every team portrait is cropped to the same size, so the frames line up. */
+const PHOTO = { width: 296, height: 388 } as const;
+
+interface TeamCard {
+  readonly leader: Leader;
+  readonly photo: string;
+}
+
+const TEAM: readonly TeamCard[] = ROSTER.flatMap(({ slug, photo }) => {
+  const leader = LEADERS.find((l) => l.slug === slug);
+  return leader ? [{ leader, photo }] : [];
+});
+
+/**
+ * Our Executive Team.
+ *
+ * A roster of four framed portraits, each card a link to that person's profile
+ * page. Order and photos are set by ROSTER above; everything written about a
+ * person comes from data/leaders.data.ts.
  */
 @Component({
   selector: 'bwg-leaders',
@@ -43,7 +74,8 @@ export class Leaders {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   protected readonly copy = COPY;
-  protected readonly leaders = LEADERS;
+  protected readonly team = TEAM;
+  protected readonly photo = PHOTO;
   protected readonly lockup = BWG_LOCKUP;
 
   /**

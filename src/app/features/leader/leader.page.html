@@ -33,7 +33,7 @@
       </a>
 
       <div class="profile__grid">
-        <figure class="portrait">
+        <figure class="portrait" [class.portrait--framed]="person.framed">
           <span class="portrait__glow" aria-hidden="true"></span>
           <img
             class="portrait__photo"
@@ -75,22 +75,23 @@
               }
             </div>
           }
-
-          @if (person.blocks.length) {
-            <ul class="blocks" role="list">
-              @for (block of person.blocks; track block.heading) {
-                <li class="blocks__item">
-                  <span class="blocks__icon">
-                    <bwg-icon [name]="block.icon" [size]="20" />
-                  </span>
-                  <h2 class="blocks__heading">{{ block.heading }}</h2>
-                  <p class="blocks__body">{{ block.body }}</p>
-                </li>
-              }
-            </ul>
-          }
         </div>
       </div>
+
+      <!-- Full width under the portrait and copy, three to a row. -->
+      @if (person.blocks.length) {
+        <ul class="blocks" role="list">
+          @for (block of person.blocks; track block.heading) {
+            <li class="blocks__item">
+              <span class="blocks__icon">
+                <bwg-icon [name]="block.icon" [size]="20" />
+              </span>
+              <h2 class="blocks__heading">{{ block.heading }}</h2>
+              <p class="blocks__body">{{ block.body }}</p>
+            </li>
+          }
+        </ul>
+      }
 
       @if (person.expertise.length) {
         <section class="exp" aria-labelledby="leader-expertise">

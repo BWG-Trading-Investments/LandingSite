@@ -1,53 +1,136 @@
 @use 'abstracts' as *;
 
+// The Executive Team reference sets its heading and names in a transitional
+// serif and its copy in a humanist sans. Both are already loaded by index.html
+// for the CEO Spotlight, so this adds no font.
+$serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
 :host {
   display: block;
 }
 
 .leaders {
   @include section-shell;
+  font-family: $sans;
 }
 
 .wrap {
   @include wrap;
+  position: relative;
 }
 
 // =============================================================================
 // Lockup and heading
 // =============================================================================
 // Sized by height alone, with the width left to follow the file's own ratio, so
-// the lockup can never be stretched. The supplied artwork is drawn on a solid
-// black card; that card is keyed out in the asset itself, so what lands on the
-// page is the mark and nothing behind it.
+// the lockup can never be stretched. Centred above the heading on small
+// screens; in the top corner, as the reference places it, once there is room.
 .ld__lockup {
   display: block;
   width: auto;
   height: 3.5rem;
-  margin-block-end: var(--bwg-sp-7);
+  margin: 0 auto var(--bwg-sp-6);
 
-  @include up('md') {
+  @include up('lg') {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: var(--bwg-gutter);
     height: 4.5rem;
+    margin: 0;
   }
 }
 
-// The wordmark is white in the original artwork, which is invisible on ivory, so
-// the file in the markup is the variant whose wordmark is ink. Light is the
-// default theme; this swaps the original back in for the dark one.
+// The markup carries the logo in its own colours for the default light theme;
+// under the dark one its navy wordmark would vanish, so this swaps in the cut
+// with that wordmark lifted to ivory.
 :host-context([data-theme='dark']) .ld__lockup {
-  content: url('/assets/bwg-lockup.png');
+  content: url('/assets/bwg-logo-dark.png');
 }
 
-.ld__eyebrow {
+.ld__head {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+
+  @include up('lg') {
+    // Clear of the lockup in the corner.
+    padding-inline: 7rem;
+  }
+}
+
+// The heading runs between two gold hairlines, which drop away on a phone where
+// the words need the whole width.
+.ld__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bwg-sp-5);
+  width: 100%;
+  color: var(--bwg-text);
+  font-family: $serif;
+  font-size: clamp(1.875rem, 4.4vw, 3.5rem); // 30 -> 56px
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+
+  @include up('md') {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+
+    &::before,
+    &::after {
+      content: '';
+      height: 1px;
+    }
+
+    &::before {
+      background: linear-gradient(to right, transparent, var(--bwg-gold));
+    }
+
+    &::after {
+      background: linear-gradient(to left, transparent, var(--bwg-gold));
+    }
+  }
+}
+
+.ld__heading-gold {
   color: var(--bwg-gold);
 }
 
-.ld__heading {
-  @include section-heading;
+// A short gold rule with a bead at its centre, under the heading.
+.ld__ornament {
+  position: relative;
+  display: block;
+  width: min(18rem, 60%);
+  height: 1px;
+  margin-block-start: var(--bwg-sp-4);
+  background: linear-gradient(to right, transparent, var(--bwg-gold), transparent);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bwg-gold);
+    translate: -50% -50%;
+  }
+}
+
+.ld__kicker {
+  margin-block-start: var(--bwg-sp-4);
+  color: var(--bwg-text);
+  font-size: clamp(0.8125rem, 1.4vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
 }
 
 .ld__lead {
-  max-width: var(--bwg-measure);
-  margin-block-start: var(--bwg-sp-5);
+  margin-block-start: var(--bwg-sp-2);
   color: var(--bwg-text-muted);
   font-size: var(--bwg-fs-md);
   line-height: var(--bwg-lh-relaxed);
@@ -63,8 +146,8 @@
 .roster {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--bwg-sp-6);
-  margin-block-start: var(--bwg-sp-9);
+  gap: var(--bwg-sp-8) var(--bwg-sp-6);
+  margin-block-start: var(--bwg-sp-8);
   padding: 0;
   list-style: none;
 
@@ -74,94 +157,84 @@
 
   @include up('lg') {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--bwg-sp-5);
+    gap: var(--bwg-sp-8) var(--bwg-sp-5);
   }
 }
 
+// The card is the link. It carries no box of its own: the framed portrait and
+// the centred copy beneath it are the card, as in the reference.
 .card {
   display: flex;
   flex-direction: column;
+  align-items: center;
   height: 100%;
-  overflow: hidden;
-  background: var(--bwg-navy-soft);
-  border: 1px solid var(--bwg-hairline);
-  border-radius: var(--bwg-r);
-  box-shadow: var(--bwg-shadow-sm);
-  transition:
-    border-color var(--bwg-dur-base) var(--bwg-ease-out),
-    box-shadow var(--bwg-dur-base) var(--bwg-ease-out);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 16px;
 
-  &:hover,
   &:focus-visible {
-    border-color: var(--bwg-rule-strong);
-    box-shadow: var(--bwg-shadow-md);
+    outline: 2px solid var(--bwg-gold);
+    outline-offset: 6px;
+  }
+}
+
+// =============================================================================
+// The framed portrait
+//
+// A white mat inside a gold rule, with a soft shadow, around a photo that keeps
+// its own proportions: the box takes the photo's aspect ratio and the image
+// fills it with object-fit: cover, so nothing is ever stretched.
+// =============================================================================
+.card__frame {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  padding: 5px;
+  background: var(--bwg-navy-soft);
+  border: 1.5px solid var(--bwg-gold);
+  border-radius: 14px;
+  box-shadow:
+    0 0.9rem 1.6rem -0.6rem rgb(var(--bwg-shadow-rgb) / 22%),
+    0 0 0 4px rgb(var(--bwg-gold-rgb) / 6%);
+  transition:
+    box-shadow var(--bwg-dur-base) var(--bwg-ease-out),
+    border-color var(--bwg-dur-base) var(--bwg-ease-out);
+
+  .card:hover &,
+  .card:focus-visible & {
+    box-shadow:
+      0 1.2rem 2rem -0.6rem rgb(var(--bwg-shadow-rgb) / 30%),
+      0 0 0 4px rgb(var(--bwg-gold-rgb) / 14%);
   }
 
-  // The lift is the only part that is motion, so it is the only part guarded.
-  // The colour and shadow changes above still happen under reduced motion.
   @include motion-safe {
     transition:
-      border-color var(--bwg-dur-base) var(--bwg-ease-out),
       box-shadow var(--bwg-dur-base) var(--bwg-ease-out),
+      border-color var(--bwg-dur-base) var(--bwg-ease-out),
       transform var(--bwg-dur-base) var(--bwg-ease-out);
 
-    &:hover,
-    &:focus-visible {
+    .card:hover &,
+    .card:focus-visible & {
       transform: translateY(-4px);
     }
   }
 }
 
-// =============================================================================
-// Portrait
-//
-// The portraits are cut out of their original backgrounds, so what sits in the
-// card is the person on transparency over the card's own ivory. Height is fixed
-// and width left to follow: every file is the same height with the crown of the
-// head at its top edge, so one shared height puts all four heads at one size and
-// on one line without a single per-person adjustment.
-// =============================================================================
-.card__media {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  // Two thirds of the portrait: head and upper body. The rest is cropped by the
-  // overflow and walked out by the fade below, so no card ends on a hard cut.
-  height: calc(var(--photo-h) * 0.66);
-  overflow: hidden;
-  background:
-    radial-gradient(120% 82% at 50% 108%, rgb(var(--bwg-gold-rgb) / 9%), transparent 70%),
-    linear-gradient(to bottom, var(--bwg-ink), var(--bwg-navy-soft));
-
-  --photo-h: 21rem;
-
-  @include up('sm') {
-    --photo-h: 24rem;
-  }
-
-  @include up('lg') {
-    --photo-h: 22rem;
-  }
+// A navy-and-gold suit on near-black cannot cast a dark shadow: a gold halo.
+:host-context([data-theme='dark']) .card__frame {
+  background: var(--bwg-ink);
+  box-shadow: 0 0 1.4rem rgb(var(--bwg-gold-rgb) / 14%);
 }
 
 .card__photo {
   display: block;
-  height: var(--photo-h);
-  width: auto;
-  max-width: none;
-  // A soft contact shadow that follows the silhouette rather than a box, so the
-  // person reads as standing in the card instead of pasted onto it.
-  filter: drop-shadow(0 0.75rem 0.9rem rgb(var(--bwg-shadow-rgb) / 14%));
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 97%);
-  mask-image: linear-gradient(to bottom, #000 78%, transparent 97%);
-  transition: scale var(--bwg-dur-slow) var(--bwg-ease-out);
-}
-
-@include motion-safe {
-  .card:hover .card__photo,
-  .card:focus-visible .card__photo {
-    scale: 1.03;
-  }
+  width: 100%;
+  height: auto;
+  aspect-ratio: 296 / 388;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
 }
 
 // =============================================================================
@@ -170,64 +243,107 @@
 .card__body {
   display: grid;
   // The last row takes the slack, so the "view profile" line sits on one
-  // baseline across all four cards regardless of how the copy above it wraps.
-  grid-template-rows: auto auto auto 1fr;
+  // baseline across a row of cards however the copy above it wraps.
+  grid-template-rows: auto auto auto auto 1fr;
+  justify-items: center;
   flex: 1;
-  gap: var(--bwg-sp-2);
-  padding: var(--bwg-sp-5) var(--bwg-sp-5) var(--bwg-sp-6);
-  border-block-start: 2px solid var(--bwg-gold);
+  width: 100%;
+  max-width: 19rem;
+  padding-block-start: var(--bwg-sp-5);
+}
+
+// Side by side, the cards share their rows through subgrid: photo, name, title,
+// mark, summary and link each line up across a row of cards however long any
+// one name or summary runs. Names sit on the foot of their row, so a one-line
+// name shares the baseline of the last line of a two-line one.
+@include up('sm') {
+  // A subgrid that overrides its parent's row gap still inherits half of the
+  // difference as spacing around its items, so the roster carries no row gap
+  // here and the space between rows of cards is set on the frames instead.
+  .roster {
+    row-gap: 0;
+  }
+
+  @include down('lg') {
+    .roster__item:nth-child(n + 3) .card__frame {
+      margin-block-start: var(--bwg-sp-8);
+    }
+  }
+
+  .roster__item,
+  .card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .card {
+    justify-items: center;
+  }
+
+  .card__body {
+    display: contents;
+  }
+
+  .card__name {
+    align-self: end;
+    max-width: 19rem;
+    padding-block-start: var(--bwg-sp-5);
+  }
+
+  .card__title,
+  .card__summary {
+    align-self: start;
+    max-width: 19rem;
+  }
+
+  .card__icon {
+    align-self: start;
+  }
 }
 
 .card__name {
   color: var(--bwg-text);
-  font-family: var(--bwg-font-display);
-  font-size: var(--bwg-fs-lg);
-  font-weight: var(--bwg-fw-display);
-  line-height: var(--bwg-lh-snug);
+  font-family: $serif;
+  font-size: clamp(1.375rem, 1.9vw, 1.75rem); // 22 -> 28px
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .card__title {
-  color: var(--bwg-text-muted);
-  font-size: var(--bwg-fs-xs);
-  font-weight: var(--bwg-fw-ui-medium);
-  letter-spacing: var(--bwg-tracking-eyebrow);
-  line-height: var(--bwg-lh-snug);
+  margin-block-start: var(--bwg-sp-2);
+  color: var(--bwg-gold);
+  font-size: 0.8125rem; // 13px
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
-// The gold mark and the one-line summary. The summary is what makes the card
-// carry information rather than only a name, and it is capped to three lines so
-// four cards keep a common height however long a summary runs.
-.card__note {
-  display: flex;
-  align-items: start;
-  gap: var(--bwg-sp-3);
-  margin-block-start: var(--bwg-sp-3);
-  padding-block-start: var(--bwg-sp-4);
-  border-block-start: 1px solid var(--bwg-hairline);
-}
-
 .card__icon {
-  flex: 0 0 auto;
-  margin-block-start: 0.1rem;
+  display: block;
+  line-height: 0;
+  margin-block-start: var(--bwg-sp-5);
   color: var(--bwg-gold);
 }
 
 .card__summary {
+  margin-block-start: var(--bwg-sp-3);
   color: var(--bwg-text-muted);
-  font-size: var(--bwg-fs-base);
-  line-height: var(--bwg-lh-snug);
+  font-size: 0.9375rem; // 15px
+  line-height: 1.5;
 }
 
 .card__more {
   display: inline-flex;
-  align-items: end;
+  align-items: center;
   align-self: end;
   gap: var(--bwg-sp-2);
-  margin-block-start: var(--bwg-sp-2);
+  margin-block-start: var(--bwg-sp-4);
   color: var(--bwg-gold);
   font-size: var(--bwg-fs-xs);
-  font-weight: var(--bwg-fw-ui-medium);
+  font-weight: 700;
   letter-spacing: var(--bwg-tracking-wide);
   text-transform: uppercase;
 
@@ -239,6 +355,43 @@
   .card:focus-visible & svg {
     transform: translateX(3px);
   }
+}
+
+// =============================================================================
+// Closing line, under a shallow gold arc
+// =============================================================================
+.ld__tagline {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 0.6em;
+  margin-block-start: var(--bwg-sp-9);
+  padding-block-start: var(--bwg-sp-7);
+  color: var(--bwg-text);
+  font-size: clamp(0.8125rem, 1.3vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-align: center;
+  text-transform: uppercase;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 4%;
+    height: 2.5rem;
+    border-block-start: 1px solid var(--bwg-gold);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    opacity: 0.7;
+    // Fades out towards the ends, so the arc never ends on a hard tip.
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  }
+}
+
+.ld__tagline-gold {
+  color: var(--bwg-gold);
 }
 
 // =============================================================================

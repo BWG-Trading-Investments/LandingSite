@@ -404,15 +404,17 @@ export const PROJECTS: readonly Project[] = [
     icon: 'users',
     url: null,
     urlLabel: null,
-    // The symbol alone, cut from the lockup on the project's slide. Keyed off
-    // the near-white ground it is printed on, which is why it asks for the plate
-    // on a card — see imageOnPlate — and why the page sets it beside the name
-    // rather than in its frame, see smallMark.
-    image: '/assets/images/mosharek-mark.png',
-    imageWidth: 128,
-    imageHeight: 79,
-    imageOnPlate: true,
+    // The supplied project-partner logo, whole: the symbol with its English and
+    // Arabic names. Its white ground is keyed out to transparency in the file
+    // itself, so it sits straight on the card with no plate behind it. It is a
+    // small lockup, so the page sets it beside the name — see smallMark and
+    // markIsLockup.
+    image: '/assets/images/mosharek-logo.png',
+    imageWidth: 175,
+    imageHeight: 130,
+    imageOnPlate: false,
     smallMark: true,
+    markIsLockup: true,
     // One sentence, the same in both places, so the page states it once.
     cardSummary:
       'Developed a specialized digital platform for investment opportunities and franchise development, connecting investors with franchise owners and opportunity providers',

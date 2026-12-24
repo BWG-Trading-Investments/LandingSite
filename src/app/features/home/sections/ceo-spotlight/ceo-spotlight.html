@@ -20,28 +20,28 @@
       </span>
     </span>
 
-    <img
-      class="card__logo"
-      [src]="copy.lockup.src"
-      [width]="copy.lockup.width"
-      [height]="copy.lockup.height"
-      alt="BWG — Business World Group"
-      loading="lazy"
-      decoding="async"
-    />
-
     <div class="card__grid">
-      <!-- Left: he stands on the card's foot and fills the height of the column. -->
+      <!-- Left: the official photo, framed, shown whole from the top of the card. -->
       <div class="stage">
-        <img
-          class="stage__photo"
-          [src]="copy.portrait.src"
-          [width]="copy.portrait.width"
-          [height]="copy.portrait.height"
-          alt="Dr. Basem Hashaad"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="stage__frame">
+          <img
+            class="stage__photo"
+            [src]="copy.portrait.src"
+            [width]="copy.portrait.width"
+            [height]="copy.portrait.height"
+            alt="Dr. Basem Hashaad"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        @if (copy.quote.length) {
+          <blockquote class="stage__quote">
+            @for (line of copy.quote; track $index) {
+              <p>{{ line }}</p>
+            }
+          </blockquote>
+        }
       </div>
 
       <div class="main">

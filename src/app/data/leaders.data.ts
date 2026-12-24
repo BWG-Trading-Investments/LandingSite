@@ -9,7 +9,8 @@ import type { IconName } from '../shared/ui/icon/icon';
  * expertise simply does not render those parts, rather than rendering an empty
  * heading.
  *
- * The copy here was supplied by BWG. The one gap is noted against Sarah Hassan.
+ * The copy here was supplied by BWG. Adel Eskander and Sarah Hassan follow their
+ * profile references word for word.
  */
 
 /** One of the information blocks down the side of a profile page. */
@@ -32,8 +33,13 @@ export interface Leader {
   readonly title: string;
   /** The organisation under the title, where the title alone is not enough. */
   readonly org: string;
-  /** Cut-out portrait on transparency, in `src/assets/images/`. */
+  /** Portrait, in `src/assets/images/`. */
   readonly photo: string;
+  /**
+   * A photo with its own background, shown in a gold frame. Left out for a
+   * cut-out on transparency, which stands on the page unframed.
+   */
+  readonly framed?: boolean;
   readonly width: number;
   readonly height: number;
   /** The mark on the leader's card in the homepage section. */
@@ -56,36 +62,36 @@ export const LEADERS: readonly Leader[] = [
     name: 'Adel Eskander',
     title: 'Group Marketing Director',
     org: 'BWG (Business World Group)',
-    photo: '/assets/images/leader-adel.webp',
-    width: 542,
-    height: 980,
+    photo: '/assets/images/profile-adel.jpg',
+    framed: true,
+    width: 520,
+    height: 682,
     cardIcon: 'megaphone',
     cardSummary:
       'Driving growth through strategic partnerships, market expansion, and business development excellence',
-    quote: ['BWG — Where We Generate Value'],
+    quote: ['BWG —', 'Because We Generate Value'],
     intro:
-      'A seasoned business development and strategic partnerships leader with more than 25 years of experience',
+      'Adel Eskander is a seasoned marketing, branding, and business development professional with more than 25 years of experience across strategic marketing, corporate branding, business development, advertising, communications, and commercial growth',
     bio: [
-      'As Group Marketing Director, Adel Eskander drives growth across BWG through strategic partnerships, market expansion, and business development excellence',
-      'His work spans marketing and branding strategy, integrated campaigns, and leading operations and cross-functional teams across the Group',
+      "As Group Marketing Director at BWG (Business World Group), Adel leads the Group's marketing and brand strategy, driving corporate positioning, business development initiatives, strategic partnerships, and market expansion across BWG's diverse business divisions",
+      'Throughout his career, Adel has worked with leading organizations and brands across Egypt and the MENA region, developing integrated ATL, BTL, digital marketing, events, activations, corporate communications, and brand development strategies. His experience combines creative thinking with commercial strategy, enabling organizations to transform strong ideas and brands into measurable business value',
     ],
-    // Business development leads, as the profile does: the rest of the blocks
-    // keep their own copy and their own icons and simply follow it.
+    // In the order of his profile reference.
     blocks: [
-      {
-        icon: 'growth',
-        heading: 'Business Development',
-        body: 'Driving strategic partnerships, market expansion, trade, and new business growth opportunities',
-      },
       {
         icon: 'compass',
         heading: 'Strategic Marketing Leadership',
-        body: 'Leading strategic planning and business development across multiple sectors',
+        body: 'Leading marketing and brand strategy, corporate positioning, and business development across multiple sectors and markets',
       },
       {
         icon: 'megaphone',
         heading: 'Branding & Communications',
-        body: 'Expertise in brand management, corporate identity, advertising, digital marketing, and integrated marketing strategies',
+        body: 'Expertise in brand management, corporate identity, advertising, digital marketing, communications, and integrated marketing strategies',
+      },
+      {
+        icon: 'handshake',
+        heading: 'Business Development',
+        body: 'Driving strategic partnerships, market expansion, trade & commercial development, and new business growth initiatives',
       },
       {
         icon: 'spark',
@@ -100,16 +106,16 @@ export const LEADERS: readonly Leader[] = [
       {
         icon: 'bulb',
         heading: 'Innovation & New Business',
-        body: 'Developing innovative business platforms, ventures, and new commercial opportunities',
+        body: 'Developing innovative business platforms and ventures in loyalty, digital commerce, fintech, precious metals, and emerging business models',
       },
     ],
     expertise: [
-      { icon: 'briefcase', label: 'Business Development' },
-      { icon: 'handshake', label: 'Strategic Partnerships' },
-      { icon: 'globe', label: 'Market Expansion' },
       { icon: 'compass', label: 'Marketing Strategy' },
       { icon: 'tag', label: 'Brand Management' },
       { icon: 'diamond', label: 'Corporate Identity' },
+      { icon: 'briefcase', label: 'Business Development' },
+      { icon: 'handshake', label: 'Strategic Partnerships' },
+      { icon: 'globe', label: 'Market Expansion' },
       { icon: 'coins', label: 'Trade & Commercial Development' },
       { icon: 'spark', label: 'Events & Activations' },
       { icon: 'screen', label: 'Digital Marketing' },
@@ -122,23 +128,21 @@ export const LEADERS: readonly Leader[] = [
     name: 'Sarah Hassan',
     title: 'General Manager',
     org: 'BWG',
-    photo: '/assets/images/leader-sarah.webp',
-    width: 379,
-    height: 824,
+    photo: '/assets/images/profile-sarah.jpg',
+    framed: true,
+    width: 480,
+    height: 629,
     cardIcon: 'briefcase',
     cardSummary:
       'Leading operations with excellence, ensuring efficiency, collaboration, and sustainable business success',
     quote: ['Driving Excellence', 'Building Brands', 'Creating Value'],
     intro:
-      'An experienced management professional with more than 20 years of experience in business operations, international trading, fashion, brand management, and commercial development',
+      'Sarah Hassan is a seasoned management professional and General Manager at BWG, bringing more than 20 years of experience in management, business operations, international trading, fashion, and brand development',
     bio: [
-      'Sarah Hassan has held senior management and leadership positions across international trading companies and fashion and lifestyle brands, working across business operations and brand development',
-      "At BWG she supports the Group's operational excellence, strategic partnerships and continued growth",
+      'She has held senior management positions with international trading companies and leading fashion and lifestyle brands, where she was responsible for business operations, team leadership, brand management, commercial development, and strategic execution',
+      "As General Manager of BWG, Sarah plays a key role in driving operational excellence, managing business activities, developing strategic partnerships, and supporting the growth of BWG's diverse portfolio of brands and business divisions",
     ],
-    // NOTE: the brief also called for an "Education & Specialized Studies" block.
-    // Her academic background was not supplied and is recorded nowhere in this
-    // project, so the block is left out rather than filled with a guess about a
-    // real person. Add it here and it appears in place.
+    // In the order of her profile reference.
     blocks: [
       {
         icon: 'briefcase',
@@ -146,19 +150,24 @@ export const LEADERS: readonly Leader[] = [
         body: 'More than 20 years of experience in management, business operations, international trading, fashion, and brand development',
       },
       {
-        icon: 'globe',
+        icon: 'cap',
+        heading: 'Education & Specialized Studies',
+        body: 'Academic background from Modern Academy with professional diplomas and specialized studies in Management, Fashion, Skincare, Natural Beauty, and Cosmetics',
+      },
+      {
+        icon: 'users',
         heading: 'Extensive Industry Experience',
-        body: 'Senior management experience across international trading companies, fashion and lifestyle brands, operations, and brand development',
+        body: 'Held senior management positions with international trading companies and leading fashion and lifestyle brands, managing operations, teams, brands, and commercial development',
       },
       {
         icon: 'growth',
         heading: 'Driving Growth & Excellence',
-        body: "Supporting BWG's operational excellence, strategic partnerships, and continued growth",
+        body: "At BWG, she leads operational excellence, strategic partnerships, and supports the growth of BWG's diverse portfolio of brands and business divisions",
       },
       {
-        icon: 'users',
+        icon: 'spark',
         heading: 'Leadership Approach',
-        body: 'Combining strategic thinking, commercial awareness, operational discipline, and strong understanding of brands and consumer markets',
+        body: 'Combines strategic thinking, commercial awareness, operational discipline, and a strong understanding of brands and consumer markets',
       },
     ],
     expertise: [
@@ -179,9 +188,10 @@ export const LEADERS: readonly Leader[] = [
     name: 'Dr. Ahmed Bayoumy ElGabry',
     title: 'Business Development Director',
     org: 'BWG (Business World Group)',
-    photo: '/assets/images/leader-ahmed.webp',
-    width: 471,
-    height: 980,
+    photo: '/assets/images/team-ahmed.jpg',
+    framed: true,
+    width: 296,
+    height: 388,
     cardIcon: 'pulse',
     cardSummary:
       'Building strong brands and impactful marketing strategies that connect businesses with markets and create lasting value',
@@ -233,9 +243,10 @@ export const LEADERS: readonly Leader[] = [
     name: 'Eng. Saleh Hashaad',
     title: 'Chief Technology Officer',
     org: 'BWG Tech',
-    photo: '/assets/images/leader-saleh.webp',
-    width: 469,
-    height: 980,
+    photo: '/assets/images/team-saleh.jpg',
+    framed: true,
+    width: 296,
+    height: 388,
     cardIcon: 'chip',
     cardSummary:
       'Innovating and implementing technology solutions that drive digital transformation and business growth',
@@ -281,17 +292,18 @@ export const LEADERS: readonly Leader[] = [
  * His profile was the entire Our Leaders section until that section became the
  * four-up roster above, and his biography and areas of expertise are real client
  * copy. He keeps his own page at /leaders/dr-basem-hashaad, and is not in
- * LEADERS because the brief asked for exactly four cards and he already appears
- * as CEO in the Board of Directors section.
+ * LEADERS because the brief asked for exactly four cards and he has the CEO
+ * Spotlight on the home page.
  */
 export const FEATURED_LEADER: Leader = {
   slug: 'dr-basem-hashaad',
   name: 'Dr. Basem Hashaad',
   title: 'Chief Executive Officer',
   org: 'Business World Group (BWG)',
-  photo: '/assets/images/basem-hashaad-cutout.webp',
-  width: 465,
-  height: 920,
+  photo: '/assets/images/profile-basem.jpg',
+  framed: true,
+  width: 1024,
+  height: 1536,
   cardIcon: 'compass',
   cardSummary:
     'Chief Executive Officer, with more than 25 years in international trade and business development',
@@ -331,15 +343,16 @@ export const findLeader = (slug: string): Leader | undefined =>
   ALL_LEADERS.find((leader) => leader.slug === slug);
 
 /**
- * The BWG lockup, keyed off the black card the supplied artwork is drawn on.
+ * The BWG logo, keyed off the white ground the supplied artwork is drawn on.
  *
- * Two files: the wordmark is white in the original, which is invisible on ivory,
- * so the light theme — the default — uses the variant whose wordmark is ink, and
- * the stylesheets swap the original back in under the dark theme.
+ * Two files: bwg-logo.png is the artwork in its own navy and gold, for the
+ * light theme — the default. Its navy wordmark would vanish on the dark theme,
+ * so the stylesheets swap in bwg-logo-dark.png there: the same file with only
+ * that wordmark lifted to ivory. The gold mark is identical in both.
  */
 export const BWG_LOCKUP = {
-  src: '/assets/bwg-lockup-light.png',
-  width: 360,
-  height: 415,
+  src: '/assets/bwg-logo.png',
+  width: 815,
+  height: 889,
   alt: 'BWG — Business World Group',
 } as const;

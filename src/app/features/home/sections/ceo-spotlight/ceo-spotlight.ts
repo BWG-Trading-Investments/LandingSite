@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FEATURED_LEADER } from '../../../../data/leaders.data';
 
 /**
  * The icons this section draws, named after what the reference shows.
@@ -49,7 +50,8 @@ interface Spotlight {
   /** The title, broken where the reference breaks it. Same words either way. */
   readonly titleLines: readonly string[];
   readonly portrait: { readonly src: string; readonly width: number; readonly height: number };
-  readonly lockup: { readonly src: string; readonly width: number; readonly height: number };
+  /** His quote, set under the photo. Empty renders nothing. */
+  readonly quote: readonly string[];
   readonly stats: readonly StatRow[];
   readonly bio: readonly BioBlock[];
   readonly areasHeading: string;
@@ -59,19 +61,18 @@ interface Spotlight {
 /**
  * Every string this section renders, in one typed object.
  *
- * The two asset paths point at files that already exist and are reused rather
- * than regenerated: board-basem.webp is the same cut-out the Board section
- * shows, so he looks the same in both places, and
- * bwg-lockup-light.png is assets/BWGimg.png with its black card keyed out to
- * transparency so it sits on ivory with no box.
+ * The portrait is the official standing photograph supplied by BWG, the same
+ * file his profile page shows, re-encoded as JPEG and not edited. The quote is
+ * read from his record in leaders.data.ts, where his profile page reads it too,
+ * so it is written once.
  */
 const CONTENT: Spotlight = {
   nameLead: 'Dr. Basem',
   nameTail: 'Hashaad',
   titleLines: ['Chief Executive Officer,', 'Business World Group (BWG)'],
 
-  portrait: { src: '/assets/images/board-basem.webp', width: 620, height: 900 },
-  lockup: { src: '/assets/bwg-lockup-light.png', width: 360, height: 415 },
+  portrait: { src: '/assets/images/profile-basem.jpg', width: 1024, height: 1536 },
+  quote: FEATURED_LEADER.quote,
 
   stats: [
     {
@@ -136,7 +137,7 @@ const CONTENT: Spotlight = {
  * CEO Spotlight.
  *
  * One landscape card, sized to sit inside a single viewport on a desktop rather
- * than scrolling across several screens. Sits between the Board of Directors and
+ * than scrolling across several screens. Sits between Our Ecosystem and
  * Our Leaders sections and owns all of its own copy and marks.
  */
 @Component({
